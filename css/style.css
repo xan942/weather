@@ -1,0 +1,184 @@
+/* style.css — layout and colours */
+
+@font-face {
+  font-family: "JetBrains Mono";                       /* the main site's font */
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2"); /* served by footprintz.fyi; missing locally */
+  font-display: swap;                                  /* show fallback text at once, swap the font in when it loads */
+}
+
+:root {
+  color-scheme: dark;                                  /* dark browser defaults (scrollbars, form controls) */
+}
+
+body {
+  margin: 0;                                           /* no browser gap around the page */
+  padding: 16px;                                       /* space inside the window edge */
+  background: #1a1b26;                                 /* page background */
+  color: #c0caf5;                                      /* text colour */
+  font-family: "JetBrains Mono", monospace;            /* fixed-width, so the art and numbers line up */
+}
+
+main {
+  max-width: 900px;                                    /* two columns of about 50 characters each */
+  margin: 0 auto;                                      /* centred in the window */
+}
+
+p {
+  margin: 0;                                           /* no gap between stacked lines */
+}
+
+a {
+  color: #7aa2f7;                                      /* readable link colour on the dark background */
+}
+
+.bar {
+  display: flex;                                       /* field and button in a row */
+  gap: 8px;                                            /* space between them */
+}
+
+input,
+button {
+  font: inherit;                                       /* page font, not the browser's default */
+  color: inherit;                                      /* page text colour */
+  background: #24283b;                                 /* a step lighter than the page, so they read as controls */
+  border: 1px solid #414868;                           /* thin outline */
+  border-radius: 4px;                                  /* soft corners */
+  padding: 4px 10px;                                   /* room around the text */
+}
+
+input {
+  flex: 1;                                             /* the field takes the rest of the row */
+  min-width: 0;                                        /* lets it shrink on narrow screens */
+}
+
+button {
+  color: #7aa2f7;                                      /* link colour marks it as clickable */
+  border-color: #7aa2f7;                               /* matching outline */
+  cursor: pointer;                                     /* hand cursor */
+}
+
+button:hover {
+  background: #2f354f;                                 /* a little lighter on hover */
+}
+
+button[aria-pressed="true"] {
+  background: #7aa2f7;                                 /* the active Daily/Hourly view is filled in */
+  color: #1a1b26;                                      /* dark text on the filled button */
+}
+
+button:disabled {
+  opacity: 0.5;                                        /* greyed out while a request is running */
+  cursor: wait;                                        /* busy cursor */
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #7dcfff;                          /* keyboard focus ring; skipped on mouse clicks */
+  outline-offset: 2px;                                 /* drawn just outside the edge */
+}
+
+#status {
+  min-height: 1.4em;                                   /* keeps its line even when empty, so nothing jumps */
+  margin: 8px 0;                                       /* space above and below */
+  color: #f7768e;                                      /* red: it only shows errors */
+}
+
+.panels {
+  display: grid;                                       /* the two columns */
+  grid-template-columns: 1fr 1fr;                      /* equal widths */
+  gap: 16px;                                           /* space between them */
+}
+
+@media (max-width: 720px) {
+  .panels {
+    grid-template-columns: 1fr;                        /* narrow screens: one column, forecast below */
+  }
+}
+
+section {
+  border: 1px solid #292e42;                           /* faint box around each column */
+  border-radius: 8px;                                  /* soft corners */
+  padding: 16px;                                       /* space inside the box */
+}
+
+.current {
+  display: flex;                                       /* art and headline side by side */
+  align-items: center;                                 /* vertically centred against each other */
+  gap: 16px;                                           /* space between them */
+}
+
+#art {
+  margin: 0;                                           /* no default gap around the art */
+  line-height: 1.2;                                    /* tight rows so the drawing holds together */
+  color: #e0af68;                                      /* warm yellow for the art */
+  font-size: 1.5em;                                    /* half again the page text size, so the picture holds its own beside the temperature */
+}
+
+.temp {
+  font-size: 2em;                                      /* the current temperature stands out */
+}
+
+.dim {
+  color: #9aa5ce;                                      /* softer text for secondary lines, still readable */
+}
+
+.details {
+  display: grid;                                       /* labels in one column, values in another */
+  grid-template-columns: auto 1fr;                     /* labels as wide as needed, values take the rest */
+  gap: 4px 16px;                                       /* row and column spacing */
+  margin: 16px 0 0;                                    /* space above the list */
+  padding-top: 12px;                                   /* space below the divider */
+  border-top: 1px solid #292e42;                       /* divider under the headline */
+}
+
+.details dt {
+  color: #9aa5ce;                                      /* labels softer than values */
+}
+
+.details dd {
+  margin: 0;                                           /* no browser indent */
+  text-align: right;                                   /* values line up on the right edge */
+}
+
+.toggle {
+  display: flex;                                       /* Daily and Hourly in a row */
+  gap: 8px;                                            /* space between them */
+  margin-bottom: 12px;                                 /* space above the list */
+}
+
+.list {
+  list-style: none;                                    /* no numbers before the rows */
+  margin: 0;                                           /* no browser indent */
+  padding: 0;
+}
+
+.list li {
+  display: grid;                                       /* label and temperature on one line, condition below */
+  grid-template-columns: 1fr auto;                     /* label takes the room, temperature at the right */
+  padding: 4px 0;                                      /* space between rows */
+  border-bottom: 1px solid #292e42;                    /* faint rule under each row */
+}
+
+.list .cond {
+  grid-column: 1 / -1;                                 /* the condition line spans both columns */
+  color: #9aa5ce;                                      /* softer than the day and temperature */
+}
+
+.credit {
+  margin-top: 16px;                                    /* space above the attribution */
+  font-size: 0.85em;                                   /* smaller than the page text */
+}
+
+.list.hourly li {
+  grid-template-columns: auto 1fr auto;                /* hour, condition, temperature on one line */
+  column-gap: 2ch;                                     /* two characters between the columns */
+}
+
+.list.hourly .cond {
+  grid-column: 2;                                      /* the condition moves into the middle column */
+  grid-row: 1;                                         /* on the same line as the hour */
+}
+
+.list.hourly li > :nth-child(2) {
+  grid-column: 3;                                      /* the temperature stays at the right edge */
+}

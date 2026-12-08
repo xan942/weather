@@ -1,0 +1,51 @@
+<!doctype html>                                                        <!-- modern HTML page -->
+<html lang="en">                                                       <!-- page language: English -->
+<head>
+  <meta charset="utf-8">                                               <!-- text encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- fit phone screens -->
+  <title>Weather</title>                                               <!-- browser tab title -->
+  <link rel="stylesheet" href="css/style.css">                         <!-- the page styles -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">           <!-- footprintz's icon (live only; 404 locally) -->
+</head>
+<body>
+  <main>                                                               <!-- one centred column -->
+    <form id="search" class="bar">                                     <!-- a form, so Enter in the field submits it -->
+      <input id="place" type="text" maxlength="80" placeholder="Place, e.g. Springfield, MA"
+             aria-label="Location" autocomplete="off" spellcheck="false"> <!-- the Location field; no saved suggestions or spell-check underline -->
+      <button id="refresh" type="button">Refresh</button>              <!-- fetch the same place again -->
+    </form>
+    <p id="status" role="status"></p>                                  <!-- one-line errors; screen readers announce changes -->
+    <div class="panels">                                               <!-- two columns, one on narrow screens -->
+      <section class="now" aria-label="Current conditions">            <!-- left column -->
+        <div class="current">                                          <!-- the art beside the headline numbers -->
+          <pre id="art" aria-hidden="true"></pre>                      <!-- the ASCII picture; hidden from screen readers -->
+          <div>
+            <p id="temp" class="temp"></p>                             <!-- current temperature -->
+            <p id="range"></p>                                         <!-- today's low / high -->
+            <p id="condition"></p>                                     <!-- condition text -->
+            <p id="where" class="dim"></p>                             <!-- place name -->
+          </div>
+        </div>
+        <dl class="details">                                           <!-- the details list: label, value pairs -->
+          <dt>Feels like</dt>       <dd id="feels"></dd>               <!-- apparent temperature -->
+          <dt>Min / Max</dt>        <dd id="minmax"></dd>              <!-- today's low and high -->
+          <dt>Wind</dt>             <dd id="wind"></dd>                <!-- speed and compass direction -->
+          <dt>Sunrise / Sunset</dt> <dd id="sun"></dd>                 <!-- local 24-hour times -->
+          <dt>Elevation</dt>        <dd id="elevation"></dd>           <!-- feet or metres -->
+          <dt>UV index</dt>         <dd id="uv"></dd>                  <!-- one decimal -->
+          <dt>Timezone</dt>         <dd id="tz"></dd>                  <!-- e.g. GMT-8 (Los_Angeles) -->
+        </dl>
+      </section>
+      <section class="forecast" aria-label="Forecast">                 <!-- right column -->
+        <div class="toggle">                                           <!-- the Daily/Hourly switch -->
+          <button id="daily" type="button" aria-pressed="true">Daily</button>    <!-- aria-pressed marks the active view -->
+          <button id="hourly" type="button" aria-pressed="false">Hourly</button>
+        </div>
+        <ol id="list" class="list"></ol>                               <!-- forecast rows, filled in by main.js -->
+      </section>
+    </div>
+    <p class="credit"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p> <!-- attribution the data licence requires -->
+  </main>
+  <script type="module" src="js/main.js"></script>                     <!-- the page logic; loads the other js files itself -->
+</body>
+</html>
