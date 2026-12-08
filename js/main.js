@@ -47,7 +47,8 @@ async function fetchWeather() {
   } catch {
     throw new Error("Weather service unavailable");              // network failure, no answer at all
   }
-  if (res.status === 404) throw new Error("Place not found");    // the place name matched nothing
+  if (res.status === 400) throw new Error("Use letters, spaces and , . - ' only"); // the API refused the place's characters
+  if (res.status === 404) throw new Error(place ? "Place not found" : "Location unknown, type a place"); // no match, or no IP guess to start from
   if (!res.ok) throw new Error("Weather service unavailable");   // any other error from the API
   return res.json();                                             // the weather answer
 }
