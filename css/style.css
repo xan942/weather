@@ -37,7 +37,8 @@ a {
 }
 
 input,
-button {
+button,
+.button {
   font: inherit;                                       /* page font, not the browser's default */
   color: inherit;                                      /* page text colour */
   background: #24283b;                                 /* a step lighter than the page, so they read as controls */
@@ -51,13 +52,19 @@ input {
   min-width: 0;                                        /* lets it shrink on narrow screens */
 }
 
-button {
+button,
+.button {
   color: #7aa2f7;                                      /* link colour marks it as clickable */
   border-color: #7aa2f7;                               /* matching outline */
   cursor: pointer;                                     /* hand cursor */
 }
 
-button:hover {
+.button {
+  text-decoration: none;                               /* a link styled as a button: no underline */
+}
+
+button:hover,
+.button:hover {
   background: #2f354f;                                 /* a little lighter on hover */
 }
 
@@ -72,7 +79,8 @@ button:disabled {
 }
 
 input:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.button:focus-visible {
   outline: 2px solid #7dcfff;                          /* keyboard focus ring; skipped on mouse clicks */
   outline-offset: 2px;                                 /* drawn just outside the edge */
 }
